@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
+  History,
   MapPin,
   PackagePlus,
   Route,
@@ -9,6 +10,7 @@ import {
   ShieldCheck,
   ShieldOff,
   Truck,
+  X,
 } from 'lucide-react';
 import { api, extractErrorMessage } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -31,6 +33,8 @@ export function UserOrders() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [timelineOrder, setTimelineOrder] = useState(null);
+  const [timelineLoading, setTimelineLoading] = useState(false);
   const [form, setForm] = useState({
     productName: '',
     quantity: 1,
@@ -88,6 +92,20 @@ export function UserOrders() {
       showToast(msg, 'error');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const openTimeline = async (orderId) => {
+    setTimelineLoading(true);
+    setTimelineOrder({ orderId, history: [] });
+    try {
+      const res = await api.get(`/orders/${orderId}`);
+      setTimelineOrder({ orderId, order: res.data.data?.order, history: res.data.data?.history || [] });
+    } catch (err) {
+      showToast(extractErrorMessage(err), 'error');
+      setTimelineOrder(null);
+    } finally {
+      setTimelineLoading(false);
     }
   };
 
@@ -336,7 +354,18 @@ export function UserOrders() {
                         )}
                       </td>
                       <td className="py-3.5 pr-4 align-top"><StatusBadge status={o.status} /></td>
-                      <td className="py-3.5 align-top"><StatusBadge status={o.providerAckStatus || 'not_sent'} /></td>
+                      <td className="py-3.5 align-top">
+                        <div className="flex flex-col items-start gap-1.5">
+                          <StatusBadge status={o.providerAckStatus || 'not_sent'} />
+                          <button
+                            type="button"
+                            onClick={() => openTimeline(o.orderId)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[10.5px] font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                          >
+                            <History className="h-3 w-3" /> Timeline
+                          </button>
+                        </div>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -345,6 +374,43 @@ export function UserOrders() {
           )}
         </GlassCard>
       </div>
+
+      {/* Live Order Delivery Event Timeline Modal (from GET /api/orders/:orderId) */}
+      {timelineOrder && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/30 p-4 backdrop-blur-sm">
+          <div className="bento-card w-full max-w-lg animate-fade-in rounded-3xl p-6 shadow-popover">
+            <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 className="font-display text-base font-bold text-slate-900">Delivery Timeline</h3>
+                <p className="font-mono text-xs text-sky-700">{timelineOrder.orderId}</p>
+              </div>
+              <button onClick={() => setTimelineOrder(null)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            {timelineLoading ? (
+              <p className="py-8 text-center text-xs text-slate-400">Loading delivery events...</p>
+            ) : (timelineOrder.history || []).length === 0 ? (
+              <p className="py-8 text-center text-xs text-slate-400">No delivery transitions logged yet for this order.</p>
+            ) : (
+              <ol className="max-h-80 space-y-2.5 overflow-y-auto">
+                {timelineOrder.history.map((ev, i) => (
+                  <li key={i} className="rounded-xl border border-slate-200/80 bg-slate-50/60 px-3.5 py-2.5 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-900">
+                        {ev.oldStatus ? `${ev.oldStatus} → ${ev.newStatus}` : ev.newStatus}
+                      </span>
+                      <span className="font-mono text-[10px] text-slate-400">{new Date(ev.timestamp).toLocaleString()}</span>
+                    </div>
+                    <p className="mt-1 text-slate-600">{ev.note}</p>
+                    <p className="mt-0.5 font-mono text-[10px] text-slate-400">Actor: {ev.updatedBy} ({ev.actorRole})</p>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

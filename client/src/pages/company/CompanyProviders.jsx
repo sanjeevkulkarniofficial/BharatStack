@@ -38,7 +38,19 @@ export function CompanyProviders() {
         <StatCard label="Failed / Queued Comms" value={data?.failedComms?.length || 0} accent="rose" />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="mb-6 grid gap-5 md:grid-cols-2">
+        {(data?.providers || []).map((p) => (
+          <GlassCard key={p.providerId} hover className="flex items-center justify-between border-amber-200/80">
+            <div>
+              <p className="font-display text-base font-bold text-slate-900">{p.name}</p>
+              <p className="mt-0.5 font-mono text-xs text-amber-700">{p.providerId} · {p.serviceType}</p>
+            </div>
+            <StatusBadge status={p.status} />
+          </GlassCard>
+        ))}
+      </div>
+
+      <div className="mb-6 grid gap-6 lg:grid-cols-2">
         <GlassCard>
           <h2 className="mb-4 font-display text-base font-bold text-slate-900">Log Gateway Communication History</h2>
           <div className="max-h-96 space-y-2.5 overflow-y-auto">
@@ -75,6 +87,38 @@ export function CompanyProviders() {
           </div>
         </GlassCard>
       </div>
+
+      <GlassCard>
+        <h2 className="mb-4 font-display text-base font-bold text-slate-900">Assigned Orders ({data?.assignedOrders?.length || 0})</h2>
+        {(data?.assignedOrders || []).length === 0 ? (
+          <p className="py-8 text-center text-xs text-slate-400">No orders assigned to providers yet.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th className="py-2 pr-4">Order ID</th>
+                  <th className="py-2 pr-4">Provider</th>
+                  <th className="py-2 pr-4">Token</th>
+                  <th className="py-2 pr-4">Order Status</th>
+                  <th className="py-2">Provider Ack</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {data.assignedOrders.slice(0, 30).map((o) => (
+                  <tr key={o.orderId} className="hover:bg-slate-50/80">
+                    <td className="py-2.5 pr-4 font-mono text-sky-700">{o.orderId}</td>
+                    <td className="py-2.5 pr-4 font-mono text-amber-700">{o.assignedProviderId}</td>
+                    <td className="py-2.5 pr-4 font-mono text-[10.5px] text-slate-500">{o.providerToken || '—'}</td>
+                    <td className="py-2.5 pr-4"><StatusBadge status={o.status} /></td>
+                    <td className="py-2.5"><StatusBadge status={o.providerAckStatus || 'not_sent'} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </GlassCard>
     </div>
   );
 }

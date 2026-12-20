@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertTriangle, BellRing, FileText, Printer, ShieldBan, Zap } from 'lucide-react';
+import { AlertTriangle, BellRing, FileText, ListFilter, Printer, ShieldBan, Zap } from 'lucide-react';
 import { api, extractErrorMessage } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useSocket } from '../../context/SocketContext';
@@ -9,6 +9,8 @@ export function CompanyBreaches() {
   const { showToast } = useAuth();
   const { lastEvent } = useSocket();
   const [incidents, setIncidents] = useState([]);
+  const [accessLogs, setAccessLogs] = useState([]);
+  const [showLogs, setShowLogs] = useState(false);
   const [selectedReport, setSelectedReport] = useState(null);
   const [loading, setLoading] = useState(true);
   const [simBusy, setSimBusy] = useState('');
@@ -16,8 +18,9 @@ export function CompanyBreaches() {
 
   const load = async () => {
     try {
-      const res = await api.get('/breach/incidents');
+      const [res, logRes] = await Promise.all([api.get('/breach/incidents'), api.get('/company/access-logs?limit=40')]);
       setIncidents(res.data.data || []);
+      setAccessLogs(logRes.data.data || []);
       setError('');
     } catch (err) {
       setError(extractErrorMessage(err));
@@ -84,6 +87,12 @@ export function CompanyBreaches() {
         actions={
           <>
             <button
+              onClick={() => setShowLogs((s) => !s)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              <ListFilter className="h-3.5 w-3.5 text-sky-600" /> {showLogs ? 'Hide Access Logs' : `Access Logs (${accessLogs.length})`}
+            </button>
+            <button
               disabled={Boolean(simBusy)}
               onClick={() => simulate('bulk_read')}
               className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-100"
@@ -101,6 +110,36 @@ export function CompanyBreaches() {
         }
       />
       <ErrorBanner message={error} onRetry={load} />
+
+      {showLogs && (
+        <GlassCard className="mb-6">
+          <h2 className="mb-3 font-display text-base font-bold text-slate-900">Recent Raw Access Logs (Source for R1–R5)</h2>
+          <div className="max-h-72 overflow-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="sticky top-0 bg-white text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-slate-200">
+                  <th className="py-2 pr-3">Actor</th>
+                  <th className="py-2 pr-3">Route</th>
+                  <th className="py-2 pr-3">Rows</th>
+                  <th className="py-2 pr-3">Export</th>
+                  <th className="py-2">Time</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {accessLogs.map((l, i) => (
+                  <tr key={i} className="hover:bg-slate-50/80">
+                    <td className="py-2 pr-3 font-mono text-sky-700">{l.actorId}</td>
+                    <td className="py-2 pr-3 font-mono text-[11px] text-slate-600">{l.method} {l.route}</td>
+                    <td className="py-2 pr-3 font-mono text-slate-900 tabular-nums">{l.recordCount}</td>
+                    <td className="py-2 pr-3">{l.exportOperation ? <StatusBadge status="high" /> : <span className="text-slate-400">no</span>}</td>
+                    <td className="py-2 font-mono text-[10px] text-slate-400">{new Date(l.timestamp).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </GlassCard>
+      )}
 
       {selectedReport && (
         <GlassCard className="mb-6 border-rose-200 bg-rose-50/20">

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Play, ShieldCheck, ShieldOff, X } from 'lucide-react';
+import { Check, History, Play, ShieldCheck, ShieldOff, X } from 'lucide-react';
 import { api, extractErrorMessage } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useSocket } from '../../context/SocketContext';
@@ -10,6 +10,8 @@ export function UserConsent() {
   const { lastEvent } = useSocket();
   const [consents, setConsents] = useState([]);
   const [blockedCount, setBlockedCount] = useState(0);
+  const [consentHistory, setConsentHistory] = useState([]);
+  const [blockedList, setBlockedList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState('');
   const [error, setError] = useState('');
@@ -17,9 +19,11 @@ export function UserConsent() {
 
   const load = async () => {
     try {
-      const res = await api.get('/consent/me');
+      const [res, histRes] = await Promise.all([api.get('/consent/me'), api.get('/consent/history')]);
       setConsents(res.data.data || []);
       setBlockedCount(res.data.blockedActionsCount || 0);
+      setConsentHistory(histRes.data.data?.history || []);
+      setBlockedList(histRes.data.data?.blockedActions || []);
       setError('');
     } catch (err) {
       setError(extractErrorMessage(err));
@@ -174,6 +178,55 @@ export function UserConsent() {
           </div>
         )}
       </GlassCard>
+
+      {/* Live Consent History & Blocked Actions (from GET /api/consent/history) */}
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <GlassCard>
+          <h2 className="mb-4 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+            <History className="h-4 w-4 text-sky-600" /> Consent Change History ({consentHistory.length})
+          </h2>
+          {consentHistory.length === 0 ? (
+            <p className="py-8 text-center text-xs text-slate-400">No consent changes recorded yet.</p>
+          ) : (
+            <div className="max-h-72 space-y-2 overflow-y-auto">
+              {consentHistory.slice(0, 20).map((h, i) => (
+                <div key={i} className="rounded-xl border border-slate-200/80 bg-slate-50/50 px-3.5 py-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono font-semibold text-sky-700">{h.purposeId}</span>
+                    <span className="font-mono text-[10px] text-slate-400">{new Date(h.timestamp).toLocaleString()}</span>
+                  </div>
+                  <p className="mt-1 text-slate-600">
+                    {h.previousState || 'initial'} → <strong className="text-slate-900">{h.newState}</strong>
+                    {h.reason ? ` · ${h.reason}` : ''}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </GlassCard>
+
+        <GlassCard>
+          <h2 className="mb-4 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+            <ShieldOff className="h-4 w-4 text-rose-600" /> Blocked Gateway Attempts ({blockedList.length})
+          </h2>
+          {blockedList.length === 0 ? (
+            <p className="py-8 text-center text-xs text-slate-400">No actions blocked yet. Try testing a withdrawn purpose above.</p>
+          ) : (
+            <div className="max-h-72 space-y-2 overflow-y-auto">
+              {blockedList.slice(0, 20).map((b, i) => (
+                <div key={i} className="rounded-xl border border-rose-200/80 bg-rose-50/45 px-3.5 py-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono font-semibold text-rose-700">{b.purposeId}</span>
+                    <span className="font-mono text-[10px] text-slate-400">{new Date(b.timestamp).toLocaleString()}</span>
+                  </div>
+                  <p className="mt-1 font-mono text-[10.5px] text-slate-700">{b.method} {b.route}</p>
+                  <p className="mt-0.5 text-slate-500">{b.reason}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </GlassCard>
+      </div>
     </div>
   );
 }

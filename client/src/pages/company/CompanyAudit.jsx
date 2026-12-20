@@ -7,16 +7,26 @@ import { ErrorBanner, GlassCard, LoadingState, PageHeader } from '../../componen
 export function CompanyAudit() {
   const { showToast } = useAuth();
   const [events, setEvents] = useState([]);
+  const [anchors, setAnchors] = useState([]);
+  const [eventFilter, setEventFilter] = useState('');
   const [verification, setVerification] = useState(null);
   const [loading, setLoading] = useState(true);
   const [verifying, setVerifying] = useState(false);
   const [error, setError] = useState('');
 
-  const load = async () => {
+  const load = async (type = eventFilter) => {
     try {
-      const res = await api.get('/company/audit');
-      setEvents(res.data.data.events || []);
-      setVerification(res.data.data.verification);
+      const [auditRes, anchorRes] = await Promise.all([
+        type ? api.get(`/audit/events?eventType=${encodeURIComponent(type)}`) : api.get('/company/audit'),
+        api.get('/audit/anchors'),
+      ]);
+      if (type) {
+        setEvents(auditRes.data.data || []);
+      } else {
+        setEvents(auditRes.data.data.events || []);
+        setVerification(auditRes.data.data.verification);
+      }
+      setAnchors(anchorRes.data.data || []);
       setError('');
     } catch (err) {
       setError(extractErrorMessage(err));
@@ -26,7 +36,7 @@ export function CompanyAudit() {
   };
 
   useEffect(() => {
-    load();
+    load('');
   }, []);
 
   const verifyNow = async () => {
@@ -50,13 +60,34 @@ export function CompanyAudit() {
         title="SHA-256 Audit Chain Explorer"
         subtitle="Hash chaining is tamper-evident, not impossible to tamper with. Verified against HMAC signatures & external anchors."
         actions={
-          <button
-            disabled={verifying}
-            onClick={verifyNow}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
-          >
-            <ShieldCheck className="h-4 w-4" /> {verifying ? 'Verifying Hashes...' : 'Verify Full Chain'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={eventFilter}
+              onChange={(e) => {
+                setEventFilter(e.target.value);
+                load(e.target.value);
+              }}
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700"
+            >
+              <option value="">All event types</option>
+              <option value="CONSENT_GRANTED">CONSENT_GRANTED</option>
+              <option value="CONSENT_WITHDRAWN">CONSENT_WITHDRAWN</option>
+              <option value="ACTION_BLOCKED_CONSENT">ACTION_BLOCKED_CONSENT</option>
+              <option value="ORDER_CREATED">ORDER_CREATED</option>
+              <option value="PROVIDER_DELIVERY_DISPATCHED">PROVIDER_DELIVERY_DISPATCHED</option>
+              <option value="ERASURE_COMPLETED">ERASURE_COMPLETED</option>
+              <option value="BREACH_DETECTED">BREACH_DETECTED</option>
+              <option value="LOGIN_SUCCESS">LOGIN_SUCCESS</option>
+              <option value="LOGIN_FAILED">LOGIN_FAILED</option>
+            </select>
+            <button
+              disabled={verifying}
+              onClick={verifyNow}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+            >
+              <ShieldCheck className="h-4 w-4" /> {verifying ? 'Verifying Hashes...' : 'Verify Full Chain'}
+            </button>
+          </div>
         }
       />
       <ErrorBanner message={error} onRetry={load} />
@@ -118,6 +149,26 @@ export function CompanyAudit() {
             </tbody>
           </table>
         </div>
+      </GlassCard>
+
+      {/* Separate External Chain Anchors (from GET /api/audit/anchors) */}
+      <GlassCard className="mt-6">
+        <h2 className="mb-3 font-display text-base font-bold text-slate-900">Chain Checkpoint Anchors ({anchors.length})</h2>
+        {anchors.length === 0 ? (
+          <p className="py-6 text-center text-xs text-slate-400">No anchor checkpoints stored yet.</p>
+        ) : (
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {anchors.slice(0, 9).map((a) => (
+              <div key={a.blockIndex} className="rounded-xl border border-slate-200/80 bg-slate-50/55 px-3.5 py-2.5 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono font-semibold text-indigo-700">Block #{a.blockIndex}</span>
+                  <span className="font-mono text-[10px] text-slate-400">{new Date(a.timestamp).toLocaleDateString()}</span>
+                </div>
+                <p className="mt-1 truncate font-mono text-[10.5px] text-slate-600">{a.chainHead}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </GlassCard>
     </div>
   );

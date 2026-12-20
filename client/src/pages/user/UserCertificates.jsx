@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FileCheck2, FileDown } from 'lucide-react';
-import { api, extractErrorMessage } from '../../services/api';
+import { api, downloadCertificatePdf, extractErrorMessage } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { EmptyState, ErrorBanner, GlassCard, LoadingState, PageHeader, StatusBadge } from '../../components/UI';
 
@@ -28,13 +28,7 @@ export function UserCertificates() {
 
   const download = async (certId) => {
     try {
-      const res = await api.get(`/privacy/certificates/${certId}/download`, { responseType: 'blob' });
-      const url = URL.createObjectURL(res.data);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${certId}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
+      await downloadCertificatePdf(certId);
     } catch (err) {
       showToast(extractErrorMessage(err), 'error');
     }

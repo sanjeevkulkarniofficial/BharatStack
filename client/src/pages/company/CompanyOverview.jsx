@@ -186,6 +186,65 @@ export function CompanyOverview() {
           )}
         </GlassCard>
       </div>
+
+      {/* Bento Row 6: Recent Orders + Secondary Migrated Stores Summary */}
+      <div className="mt-6 grid gap-6 lg:grid-cols-12">
+        <GlassCard className="lg:col-span-7">
+          <h2 className="mb-4 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+            <Package className="h-4 w-4 text-indigo-600" /> Recent Orders
+          </h2>
+          {(data?.recentOrders || []).length === 0 ? (
+            <p className="py-8 text-center text-xs text-slate-400">No orders found.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th className="py-2 pr-3">Order ID</th>
+                    <th className="py-2 pr-3">User Key</th>
+                    <th className="py-2 pr-3">Amount</th>
+                    <th className="py-2">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {data.recentOrders.map((o) => (
+                    <tr key={o.orderId} className="hover:bg-slate-50/80">
+                      <td className="py-2.5 pr-3 font-mono text-sky-700">{o.orderId}</td>
+                      <td className="py-2.5 pr-3 font-mono text-slate-600">{o.userKey}</td>
+                      <td className="py-2.5 pr-3 font-mono font-semibold text-slate-900 tabular-nums">₹{o.amount}</td>
+                      <td className="py-2.5"><StatusBadge status={o.status} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </GlassCard>
+
+        <GlassCard className="lg:col-span-5">
+          <h2 className="mb-4 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+            <Database className="h-4 w-4 text-emerald-600" /> Migrated Seed &amp; Log Stores
+          </h2>
+          <div className="grid grid-cols-2 gap-3 text-xs">
+            {[
+              ['Access Logs', m.accessLogCount || 0],
+              ['App Log Lines', m.seedAppLogCount || 0],
+              ['Analytics Events', m.seedAnalyticsCount || 0],
+              ['Backup Copies', m.seedBackupCount || 0],
+            ].map(([lbl, val]) => (
+              <div key={lbl} className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3">
+                <p className="text-[11px] font-medium text-slate-500">{lbl}</p>
+                <p className="mt-1 font-display text-xl font-bold text-slate-900 tabular-nums">{val}</p>
+              </div>
+            ))}
+          </div>
+          {data?.migrationSummary?.migratedAt && (
+            <p className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/50 px-3 py-2 font-mono text-[10.5px] text-emerald-800">
+              Seed migration verified · {new Date(data.migrationSummary.migratedAt).toLocaleString()}
+            </p>
+          )}
+        </GlassCard>
+      </div>
     </div>
   );
 }

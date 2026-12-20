@@ -33,3 +33,19 @@ export function extractErrorMessage(err) {
   }
   return data?.message || err?.message || 'Unexpected request failure.';
 }
+
+/**
+ * Shared helper for downloading a verified PDF Erasure Certificate.
+ * Eliminates duplicate blob-download logic across User and Company views.
+ */
+export async function downloadCertificatePdf(certId) {
+  const res = await api.get(`/privacy/certificates/${certId}/download`, { responseType: 'blob' });
+  const url = URL.createObjectURL(res.data);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${certId}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
