@@ -28,37 +28,37 @@ export function ProviderHistory() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <GlassCard>
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-            <History className="h-4 w-4 text-amber-400" /> Delivery Transition History ({history.length})
+          <h2 className="mb-4 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+            <History className="h-4 w-4 text-amber-600" /> Delivery Transition History ({history.length})
           </h2>
-          <div className="max-h-96 space-y-2 overflow-y-auto">
+          <div className="max-h-96 space-y-2.5 overflow-y-auto">
             {history.map((h, i) => (
-              <div key={i} className="rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs">
+              <div key={i} className="rounded-xl border border-slate-200/80 bg-slate-50/50 px-3.5 py-2.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-amber-300">{h.orderId}</span>
-                  <span className="font-mono text-[10px] text-slate-500">{new Date(h.timestamp).toLocaleString()}</span>
+                  <span className="font-mono font-medium text-amber-700">{h.orderId}</span>
+                  <span className="font-mono text-[10px] text-slate-400">{new Date(h.timestamp).toLocaleString()}</span>
                 </div>
-                <p className="mt-0.5 text-slate-300">{h.oldStatus || 'new'} → <strong>{h.newStatus}</strong> · {h.note}</p>
+                <p className="mt-1 text-slate-600">{h.oldStatus || 'new'} → <strong className="text-slate-900">{h.newStatus}</strong> · {h.note}</p>
               </div>
             ))}
           </div>
         </GlassCard>
 
         <GlassCard>
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-            <ShieldCheck className="h-4 w-4 text-emerald-400" /> Erasure Acknowledgements ({acks.length})
+          <h2 className="mb-4 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+            <ShieldCheck className="h-4 w-4 text-emerald-600" /> Erasure Acknowledgements ({acks.length})
           </h2>
-          <div className="max-h-96 space-y-2 overflow-y-auto">
+          <div className="max-h-96 space-y-2.5 overflow-y-auto">
             {acks.length === 0 ? (
-              <p className="py-8 text-center text-xs text-slate-500">No erasure acknowledgements recorded yet.</p>
+              <p className="py-10 text-center text-xs text-slate-400">No erasure acknowledgements recorded yet.</p>
             ) : (
               acks.map((a) => (
-                <div key={a.acknowledgementId} className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-3 py-2 text-xs">
+                <div key={a.acknowledgementId} className="rounded-xl border border-emerald-200 bg-emerald-50/45 px-3.5 py-2.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-emerald-300">{a.acknowledgementId}</span>
+                    <span className="font-mono font-medium text-emerald-800">{a.acknowledgementId}</span>
                     <StatusBadge status={a.deletionStatus} />
                   </div>
-                  <p className="mt-0.5 font-mono text-[11px] text-slate-400">Token: {a.providerToken} · Deleted: {a.recordsDeleted}</p>
+                  <p className="mt-1 font-mono text-[11px] text-slate-600">Token: {a.providerToken} · Deleted: {a.recordsDeleted}</p>
                 </div>
               ))
             )}

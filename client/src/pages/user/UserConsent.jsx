@@ -84,52 +84,51 @@ export function UserConsent() {
       />
       <ErrorBanner message={error} onRetry={load} />
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         {consents.map((c) => {
           const isGiven = c.state === 'given';
           const isBusy = busyId === c.purposeId;
           return (
-            <GlassCard key={c.purposeId} hover className={`border ${isGiven ? 'border-emerald-500/25' : 'border-slate-700/70'}`}>
+            <GlassCard key={c.purposeId} hover className={isGiven ? 'border-emerald-200/90' : ''}>
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-semibold text-white">{c.purposeName}</h3>
-                    <span className="rounded border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 font-mono text-[10px] uppercase text-slate-300">
+                    <h3 className="font-display text-base font-bold text-slate-900">{c.purposeName}</h3>
+                    <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-slate-500">
                       {c.classification}
                     </span>
                   </div>
-                  <p className="mt-1 font-mono text-[11px] text-cyan-400">{c.purposeId}</p>
+                  <p className="mt-1 font-mono text-[11px] text-sky-700">{c.purposeId}</p>
                 </div>
                 <StatusBadge status={c.state} />
               </div>
 
-              <p className="mt-3 text-xs leading-relaxed text-slate-300">{c.explanation}</p>
+              <p className="mt-3 text-xs leading-relaxed text-slate-600">{c.explanation}</p>
 
-              <div className="mt-3 flex flex-wrap gap-1.5">
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
                 {(c.dataFields || []).map((f) => (
-                  <span key={f} className="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                  <span key={f} className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10.5px] text-slate-600">
                     {f}
                   </span>
                 ))}
               </div>
 
-              <p className="mt-3 font-mono text-[10px] text-slate-500">
+              <p className="mt-3.5 font-mono text-[10.5px] text-slate-400">
                 v{c.version} · Updated: {c.updatedAt ? new Date(c.updatedAt).toLocaleString() : 'initial'}
               </p>
 
-              {/* Equal-ease Grant and Withdraw buttons */}
-              <div className="mt-4 grid grid-cols-2 gap-2.5">
+              <div className="mt-4 grid grid-cols-2 gap-3">
                 <button
                   disabled={isBusy || isGiven}
                   onClick={() => act(c.purposeId, 'grant')}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Check className="h-3.5 w-3.5" /> Grant
                 </button>
                 <button
                   disabled={isBusy || c.state === 'withdrawn'}
                   onClick={() => act(c.purposeId, 'withdraw')}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <X className="h-3.5 w-3.5" /> Withdraw
                 </button>
@@ -139,25 +138,24 @@ export function UserConsent() {
         })}
       </div>
 
-      {/* Live Server-Side Enforcement Proof Panel */}
-      <GlassCard className="mt-6 border-indigo-500/25">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <GlassCard className="mt-6 border-indigo-200/80 bg-indigo-50/25">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Play className="h-4 w-4 text-cyan-400" /> Live Main Gateway Enforcement Test
+            <h2 className="flex items-center gap-2 font-display text-base font-bold text-slate-900">
+              <Play className="h-4 w-4 text-indigo-600" /> Live Main Gateway Enforcement Test
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-600">
               Trigger real protected API calls right now to verify server-side HTTP 403 blocking when consent is withdrawn.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button onClick={() => testProtectedAction('marketing_sms')} className="rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20">
+            <button onClick={() => testProtectedAction('marketing_sms')} className="rounded-xl border border-sky-200 bg-white px-3.5 py-2 text-xs font-semibold text-sky-700 hover:bg-sky-50">
               Test Marketing SMS
             </button>
-            <button onClick={() => testProtectedAction('analytics')} className="rounded-xl border border-indigo-400/35 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-200 hover:bg-indigo-500/20">
+            <button onClick={() => testProtectedAction('analytics')} className="rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-50">
               Test Analytics Event
             </button>
-            <button onClick={() => testProtectedAction('receipt')} className="rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20">
+            <button onClick={() => testProtectedAction('receipt')} className="rounded-xl border border-emerald-200 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50">
               Test Receipt Email
             </button>
           </div>
@@ -165,10 +163,10 @@ export function UserConsent() {
 
         {testResult && (
           <div
-            className={`mt-4 flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-mono ${
+            className={`mt-4 flex items-center gap-2.5 rounded-xl border px-4 py-3 font-mono text-xs ${
               testResult.ok
-                ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200'
-                : 'border-rose-400/40 bg-rose-500/10 text-rose-200'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                : 'border-rose-200 bg-rose-50 text-rose-800'
             }`}
           >
             {testResult.ok ? <ShieldCheck className="h-4 w-4 shrink-0" /> : <ShieldOff className="h-4 w-4 shrink-0" />}

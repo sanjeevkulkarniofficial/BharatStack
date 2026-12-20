@@ -42,8 +42,11 @@ export function UserNotifications() {
         title="Notifications & Alerts"
         subtitle="Persisted consent changes, order updates, retention notices, erasure updates, and privacy alerts."
         actions={
-          <button onClick={markAll} className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20">
-            <CheckCheck className="h-3.5 w-3.5" /> Mark All Read
+          <button
+            onClick={markAll}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            <CheckCheck className="h-3.5 w-3.5 text-sky-600" /> Mark All Read
           </button>
         }
       />
@@ -53,23 +56,23 @@ export function UserNotifications() {
       ) : items.length === 0 ? (
         <EmptyState icon={Bell} title="All quiet" message="Notifications appear here in real time whenever your consent, orders, or privacy state changes." />
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {items.map((n) => (
-            <GlassCard key={n.notificationId} className={n.status === 'unread' ? 'border-cyan-400/35' : 'opacity-80'}>
+            <GlassCard key={n.notificationId} hover className={n.status === 'unread' ? 'border-sky-200 bg-sky-50/35' : ''}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-semibold text-white">{n.title}</h3>
+                    <h3 className="font-display text-sm font-bold text-slate-900">{n.title}</h3>
                     <StatusBadge status={n.category} />
-                    {n.status === 'unread' && <span className="h-2 w-2 rounded-full bg-cyan-400" />}
+                    {n.status === 'unread' && <span className="h-2 w-2 rounded-full bg-sky-500" />}
                   </div>
-                  <p className="mt-1 text-xs text-slate-300">{n.message}</p>
-                  <p className="mt-1 font-mono text-[10px] text-slate-500">{new Date(n.createdAt).toLocaleString()}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{n.message}</p>
+                  <p className="mt-1.5 font-mono text-[10.5px] text-slate-400">{new Date(n.createdAt).toLocaleString()}</p>
                 </div>
                 {n.status === 'unread' && (
                   <button
                     onClick={() => markRead(n.notificationId)}
-                    className="rounded-lg border border-slate-700 px-3 py-1 text-xs text-slate-300 hover:border-cyan-400 hover:text-cyan-200"
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                   >
                     Mark read
                   </button>

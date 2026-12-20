@@ -48,30 +48,30 @@ export function CompanySettings() {
       />
       <ErrorBanner message={error} onRetry={load} />
 
-      <div className="grid gap-6 lg:grid-cols-2 mb-6">
+      <div className="mb-6 grid gap-6 lg:grid-cols-2">
         <GlassCard>
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-            <Database className="h-4 w-4 text-cyan-400" /> Logical Database Health
+          <h2 className="mb-4 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+            <Database className="h-4 w-4 text-sky-600" /> Logical Database Health
           </h2>
           <div className="space-y-2.5 text-xs">
-            <div className="flex items-center justify-between rounded-xl bg-slate-950/60 px-3 py-2.5">
-              <span className="font-mono text-white">bharatstack_main</span>
+            <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-slate-50/60 px-4 py-3">
+              <span className="font-mono font-medium text-slate-900">bharatstack_main</span>
               <StatusBadge status={data?.dbHealth?.main?.connected ? 'active' : 'unreachable'} />
             </div>
-            <div className="flex items-center justify-between rounded-xl bg-slate-950/60 px-3 py-2.5">
-              <span className="font-mono text-white">bharatstack_logs</span>
+            <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-slate-50/60 px-4 py-3">
+              <span className="font-mono font-medium text-slate-900">bharatstack_logs</span>
               <StatusBadge status={data?.dbHealth?.logs?.connected ? 'active' : 'unreachable'} />
             </div>
-            <div className="flex items-center justify-between rounded-xl bg-slate-950/60 px-3 py-2.5">
-              <span className="font-mono text-white">bharatstack_provider (isolated)</span>
+            <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-slate-50/60 px-4 py-3">
+              <span className="font-mono font-medium text-slate-900">bharatstack_provider (isolated)</span>
               <StatusBadge status={data?.providerHealth?.connected ? 'active' : 'unreachable'} />
             </div>
           </div>
 
           {migSummary && (
-            <div className="mt-4 rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-3 text-xs">
-              <p className="font-semibold text-emerald-300">Seed Migration Verified ({new Date(migSummary.migratedAt).toLocaleString()})</p>
-              <p className="mt-1 font-mono text-[11px] text-slate-300">
+            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 text-xs">
+              <p className="font-semibold text-emerald-800">Seed Migration Verified ({new Date(migSummary.migratedAt).toLocaleString()})</p>
+              <p className="mt-1 font-mono text-[11px] text-slate-700 tabular-nums">
                 Users: {migSummary.migratedCounts?.users} · Orders: {migSummary.migratedCounts?.orders} · Tickets: {migSummary.migratedCounts?.tickets} · Logs: {migSummary.migratedCounts?.seedAppLogs}
               </p>
             </div>
@@ -79,11 +79,11 @@ export function CompanySettings() {
         </GlassCard>
 
         <GlassCard>
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-            <Settings className="h-4 w-4 text-indigo-400" /> Breach Rules Config (R1–R5)
+          <h2 className="mb-4 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+            <Settings className="h-4 w-4 text-indigo-600" /> Breach Rules Config (R1–R5)
           </h2>
           {thresholds && (
-            <form onSubmit={saveThresholds} className="grid gap-3 sm:grid-cols-2 text-xs">
+            <form onSubmit={saveThresholds} className="grid gap-3.5 sm:grid-cols-2 text-xs">
               {[
                 ['R1_distinctUsersIn60s', 'R1 Distinct Users / 60s'],
                 ['R2_exportRecordThreshold', 'R2 Export Row Threshold'],
@@ -93,17 +93,17 @@ export function CompanySettings() {
                 ['R5_unknownCredDistinctUsers', 'R5 Unknown Cred Users'],
               ].map(([key, label]) => (
                 <div key={key}>
-                  <label className="block text-[11px] text-slate-400">{label}</label>
+                  <label className="block text-[11px] font-medium text-slate-500">{label}</label>
                   <input
                     type="number"
                     value={thresholds[key]}
                     onChange={(e) => setThresholds((p) => ({ ...p, [key]: Number(e.target.value) }))}
-                    className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-white"
+                    className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 font-mono text-slate-900 outline-none focus:border-slate-400 focus:bg-white tabular-nums"
                   />
                 </div>
               ))}
-              <div className="sm:col-span-2">
-                <button type="submit" className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500">
+              <div className="mt-1 sm:col-span-2">
+                <button type="submit" className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800">
                   <Save className="h-3.5 w-3.5" /> Save Thresholds
                 </button>
               </div>
@@ -112,9 +112,9 @@ export function CompanySettings() {
         </GlassCard>
       </div>
 
-      <GlassCard>
-        <h2 className="mb-2 text-sm font-semibold text-white">Documented Platform Limitations</h2>
-        <ul className="list-disc space-y-1 pl-5 text-xs text-slate-300">
+      <GlassCard className="bg-slate-50/50">
+        <h2 className="mb-3 font-display text-sm font-bold text-slate-900">Documented Platform Limitations</h2>
+        <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-slate-600">
           {(data?.limitations || []).map((l, i) => (
             <li key={i}>{l}</li>
           ))}

@@ -105,21 +105,21 @@ export function UserOrders() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <GlassCard className="lg:col-span-5">
-          <h2 className="mb-1 flex items-center gap-2 text-sm font-semibold text-white">
-            <PackagePlus className="h-4 w-4 text-cyan-400" /> Place New Order
+          <h2 className="mb-1 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+            <PackagePlus className="h-4 w-4 text-sky-600" /> Place New Order
           </h2>
-          <p className="mb-4 text-[11px] text-slate-400">
-            Order creation requires active consent: <span className="font-mono text-cyan-300">order_processing</span>
+          <p className="mb-5 text-xs text-slate-500">
+            Order creation requires active consent: <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-sky-700">order_processing</span>
           </p>
 
-          <form onSubmit={placeOrder} className="space-y-3.5">
+          <form onSubmit={placeOrder} className="space-y-4">
             <div>
-              <label htmlFor="ord-product" className="block text-xs font-medium text-slate-300">Product</label>
+              <label htmlFor="ord-product" className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-600">Product</label>
               <select
                 id="ord-product"
                 value={form.productName}
                 onChange={(e) => setForm((p) => ({ ...p, productName: e.target.value }))}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-cyan-500"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-slate-400 focus:bg-white"
               >
                 {catalog.map((p) => (
                   <option key={p.sku} value={p.name}>
@@ -129,9 +129,9 @@ export function UserOrders() {
               </select>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
-                <label htmlFor="ord-qty" className="block text-xs font-medium text-slate-300">Quantity</label>
+                <label htmlFor="ord-qty" className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-600">Quantity</label>
                 <input
                   id="ord-qty"
                   type="number"
@@ -139,41 +139,41 @@ export function UserOrders() {
                   max={20}
                   value={form.quantity}
                   onChange={(e) => setForm((p) => ({ ...p, quantity: Number(e.target.value) }))}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-cyan-500"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-slate-400 focus:bg-white tabular-nums"
                 />
               </div>
               <div>
-                <label htmlFor="ord-phone" className="block text-xs font-medium text-slate-300">Contact Number</label>
+                <label htmlFor="ord-phone" className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-600">Contact Number</label>
                 <input
                   id="ord-phone"
                   required
                   value={form.shippingPhone}
                   onChange={(e) => setForm((p) => ({ ...p, shippingPhone: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-cyan-500"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-slate-400 focus:bg-white"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="ord-addr" className="block text-xs font-medium text-slate-300">Shipping Address</label>
+              <label htmlFor="ord-addr" className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-600">Shipping Address</label>
               <input
                 id="ord-addr"
                 required
                 value={form.shippingAddress}
                 onChange={(e) => setForm((p) => ({ ...p, shippingAddress: e.target.value }))}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-cyan-500"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-slate-400 focus:bg-white"
               />
             </div>
 
             <div>
-              <label htmlFor="ord-provider" className="block text-xs font-medium text-slate-300">
-                Delivery Service Provider (Who receives your parcel)
+              <label htmlFor="ord-provider" className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-600">
+                Delivery Service Provider
               </label>
               <select
                 id="ord-provider"
                 value={form.providerId}
                 onChange={(e) => setForm((p) => ({ ...p, providerId: e.target.value }))}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-amber-500"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-amber-400 focus:bg-white"
               >
                 {providers.map((prov) => (
                   <option key={prov.providerId} value={prov.providerId}>
@@ -183,54 +183,54 @@ export function UserOrders() {
               </select>
             </div>
 
-            {/* Live Pre-Order Data-Sharing Transparency Card */}
+            {/* Live Pre-Order Data-Sharing Transparency Bento Card */}
             {selectedProvider && (
-              <div className="rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs space-y-2.5">
+              <div className="space-y-3 rounded-2xl border border-amber-200/90 bg-amber-50/45 p-4 text-xs">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="flex items-center gap-1.5 font-semibold text-slate-900">
+                    <p className="flex items-center gap-1.5 font-display text-xs font-bold text-slate-900">
                       <Truck className="h-4 w-4 text-amber-600" />
                       {selectedProvider.name}
                     </p>
                     <p className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-600">
-                      <MapPin className="h-3 w-3 text-slate-500" />
+                      <MapPin className="h-3 w-3 text-slate-400" />
                       {selectedProvider.region}
                     </p>
                   </div>
-                  <span className="rounded border border-amber-300 bg-white px-2 py-0.5 font-mono text-[10px] text-amber-700">
+                  <span className="rounded-lg border border-amber-200 bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800">
                     {selectedProvider.providerId}
                   </span>
                 </div>
 
-                <div className="rounded-lg border border-slate-200 bg-white p-2.5">
-                  <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                    <Route className="h-3 w-3 text-indigo-500" /> Where your data flows
+                <div className="rounded-xl border border-slate-200/80 bg-white p-3">
+                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+                    <Route className="h-3 w-3 text-indigo-600" /> Data Routing Path
                   </p>
-                  <p className="mt-1 font-mono text-[10px] leading-relaxed text-slate-700">
+                  <p className="mt-1 font-mono text-[10.5px] leading-relaxed text-slate-700">
                     {selectedProvider.gatewayPath}
                   </p>
-                  <p className="mt-1 text-[10px] text-slate-500">
+                  <p className="mt-1 text-[10.5px] text-slate-500">
                     Storage: <span className="font-mono">{selectedProvider.storageLocation}</span>
                   </p>
                 </div>
 
-                <div className="grid gap-2 sm:grid-cols-2">
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-2">
-                    <p className="flex items-center gap-1 text-[10px] font-semibold uppercase text-emerald-800">
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/60 p-2.5">
+                    <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-800">
                       <CheckCircle2 className="h-3 w-3" /> Shared on Dispatch
                     </p>
-                    <ul className="mt-1 space-y-0.5 text-[10px] text-slate-700">
+                    <ul className="mt-1.5 space-y-0.5 text-[10.5px] text-slate-700">
                       <li>• Area: {form.shippingAddress || '—'}</li>
                       <li>• Phone: <span className="font-mono">{maskPhonePreview(form.shippingPhone)}</span></li>
                       <li>• Item: {selectedProduct?.name || '—'} ×{form.quantity || 1}</li>
-                      <li>• Random token: <span className="font-mono">ptok_...</span></li>
+                      <li>• Token: <span className="font-mono">ptok_...</span></li>
                     </ul>
                   </div>
-                  <div className="rounded-lg border border-rose-200 bg-rose-50/70 p-2">
-                    <p className="flex items-center gap-1 text-[10px] font-semibold uppercase text-rose-800">
+                  <div className="rounded-xl border border-rose-200/80 bg-rose-50/60 p-2.5">
+                    <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-rose-800">
                       <ShieldOff className="h-3 w-3" /> Never Shared
                     </p>
-                    <ul className="mt-1 space-y-0.5 text-[10px] text-slate-700">
+                    <ul className="mt-1.5 space-y-0.5 text-[10.5px] text-slate-700">
                       {(selectedProvider.neverSharedFields || []).slice(0, 5).map((f) => (
                         <li key={f}>• {f}</li>
                       ))}
@@ -238,15 +238,15 @@ export function UserOrders() {
                   </div>
                 </div>
 
-                <p className="text-[10px] text-slate-600">
-                  <strong>Retention:</strong> {selectedProvider.retentionWindow}
+                <p className="text-[10.5px] leading-relaxed text-slate-600">
+                  <strong className="text-slate-800">Retention:</strong> {selectedProvider.retentionWindow}
                 </p>
 
                 <div
-                  className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-[11px] ${
+                  className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-[11px] ${
                     sharingAllowed
-                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                      : 'border-amber-300 bg-white text-amber-800'
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                      : 'border-amber-200 bg-white text-amber-800'
                   }`}
                 >
                   <span className="flex items-center gap-1.5 font-medium">
@@ -258,12 +258,12 @@ export function UserOrders() {
                     ) : (
                       <>
                         <ShieldAlert className="h-3.5 w-3.5 text-amber-600" />
-                        Provider sharing consent is <strong>{providerSharingConsent}</strong> (company dispatch stays blocked)
+                        Consent is <strong>{providerSharingConsent}</strong> (dispatch blocked)
                       </>
                     )}
                   </span>
                   {!sharingAllowed && (
-                    <Link to="/user/consent" className="font-semibold text-cyan-700 underline hover:text-cyan-900">
+                    <Link to="/user/consent" className="font-semibold text-sky-700 underline hover:text-sky-900">
                       Grant in My Consent →
                     </Link>
                   )}
@@ -272,16 +272,18 @@ export function UserOrders() {
             )}
 
             {selectedProduct && (
-              <div className="flex items-center justify-between rounded-xl border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs">
-                <span className="font-medium text-cyan-900">Total Amount</span>
-                <span className="font-mono text-base font-bold text-slate-900">₹{selectedProduct.price * (form.quantity || 1)}</span>
+              <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs">
+                <span className="font-medium text-slate-600">Total Amount</span>
+                <span className="font-display text-lg font-bold text-slate-900 tabular-nums">
+                  ₹{selectedProduct.price * (form.quantity || 1)}
+                </span>
               </div>
             )}
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white shadow-glowCyan transition hover:bg-cyan-500 disabled:opacity-50"
+              className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-slate-800 disabled:opacity-50"
             >
               {submitting ? 'Submitting via Main Gateway...' : 'Place Order'}
             </button>
@@ -289,8 +291,8 @@ export function UserOrders() {
         </GlassCard>
 
         <GlassCard className="lg:col-span-7">
-          <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
-            <Truck className="h-4 w-4 text-indigo-400" /> Live Order History ({orders.length})
+          <h2 className="mb-5 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+            <Truck className="h-4 w-4 text-indigo-600" /> Live Order History ({orders.length})
           </h2>
           {loading ? (
             <LoadingState />
@@ -299,26 +301,26 @@ export function UserOrders() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <thead className="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   <tr>
-                    <th className="py-2 pr-3">Order ID</th>
-                    <th className="py-2 pr-3">Item &amp; Amount</th>
-                    <th className="py-2 pr-3">Service Provider &amp; Destination</th>
-                    <th className="py-2 pr-3">Order Status</th>
-                    <th className="py-2">Provider Ack</th>
+                    <th className="py-2.5 pr-4">Order ID</th>
+                    <th className="py-2.5 pr-4">Item &amp; Amount</th>
+                    <th className="py-2.5 pr-4">Service Provider &amp; Destination</th>
+                    <th className="py-2.5 pr-4">Order Status</th>
+                    <th className="py-2.5">Provider Ack</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-slate-100">
                   {orders.map((o) => (
-                    <tr key={o.orderId} className="hover:bg-slate-50">
-                      <td className="py-3 pr-3 align-top font-mono text-cyan-700">{o.orderId}</td>
-                      <td className="py-3 pr-3 align-top">
+                    <tr key={o.orderId} className="hover:bg-slate-50/80">
+                      <td className="py-3.5 pr-4 align-top font-mono text-sky-700">{o.orderId}</td>
+                      <td className="py-3.5 pr-4 align-top">
                         <p className="font-medium text-slate-900">
                           {o.items?.map((i) => `${i.name} ×${i.quantity}`).join(', ')}
                         </p>
-                        <p className="font-mono text-[11px] text-slate-600">₹{o.amount}</p>
+                        <p className="mt-0.5 font-mono text-[11px] text-slate-500 tabular-nums">₹{o.amount}</p>
                       </td>
-                      <td className="py-3 pr-3 align-top">
+                      <td className="py-3.5 pr-4 align-top">
                         {o.providerDetails ? (
                           <div>
                             <p className="font-semibold text-slate-900">{o.providerDetails.name}</p>
@@ -333,8 +335,8 @@ export function UserOrders() {
                           <span className="text-[11px] text-slate-400">Unassigned</span>
                         )}
                       </td>
-                      <td className="py-3 pr-3 align-top"><StatusBadge status={o.status} /></td>
-                      <td className="py-3 align-top"><StatusBadge status={o.providerAckStatus || 'not_sent'} /></td>
+                      <td className="py-3.5 pr-4 align-top"><StatusBadge status={o.status} /></td>
+                      <td className="py-3.5 align-top"><StatusBadge status={o.providerAckStatus || 'not_sent'} /></td>
                     </tr>
                   ))}
                 </tbody>

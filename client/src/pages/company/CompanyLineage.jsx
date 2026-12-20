@@ -45,15 +45,15 @@ export function CompanyLineage() {
         actions={
           <form onSubmit={onSubmit} className="flex items-center gap-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-500" />
+              <Search className="pointer-events-none absolute left-3.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
               <input
                 value={userKey}
                 onChange={(e) => setUserKey(e.target.value)}
                 placeholder="user_402"
-                className="w-44 rounded-xl border border-slate-700 bg-slate-950 py-1.5 pl-9 pr-3 font-mono text-xs text-white outline-none focus:border-cyan-400"
+                className="w-44 rounded-full border border-slate-200 bg-slate-50/70 py-2 pl-9 pr-4 font-mono text-xs text-slate-900 outline-none focus:border-slate-400 focus:bg-white"
               />
             </div>
-            <button type="submit" className="rounded-xl bg-cyan-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500">
+            <button type="submit" className="rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800">
               Map Lineage
             </button>
           </form>
@@ -65,15 +65,15 @@ export function CompanyLineage() {
         <LoadingState />
       ) : (
         lineage && (
-          <>
-            <GlassCard className="mb-6">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-6">
+            <GlassCard>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-white">
-                    Live Architecture Graph — <span className="font-mono text-cyan-300">{lineage.userKey}</span>
-                    {lineage.pseudonym && <span className="ml-2 font-mono text-xs text-teal-300">({lineage.pseudonym})</span>}
+                  <h2 className="font-display text-base font-bold text-slate-900">
+                    Live Architecture Graph — <span className="font-mono text-sky-700">{lineage.userKey}</span>
+                    {lineage.pseudonym && <span className="ml-2 font-mono text-xs font-medium text-teal-700">({lineage.pseudonym})</span>}
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-500">
                     {lineage.summary.storesWithPii} store(s) currently contain identifiable fields · Provider DB reachable: {lineage.summary.reachable ? 'Yes' : 'No'}
                   </p>
                 </div>
@@ -85,32 +85,32 @@ export function CompanyLineage() {
             <GlassCard>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                  <thead className="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     <tr>
-                      <th className="py-2 pr-3">Layer</th>
-                      <th className="py-2 pr-3">Store</th>
-                      <th className="py-2 pr-3">Records</th>
-                      <th className="py-2 pr-3">Matching Method</th>
-                      <th className="py-2 pr-3">Status</th>
-                      <th className="py-2">Proposed Erasure Action</th>
+                      <th className="py-2.5 pr-4">Layer</th>
+                      <th className="py-2.5 pr-4">Store</th>
+                      <th className="py-2.5 pr-4">Records</th>
+                      <th className="py-2.5 pr-4">Matching Method</th>
+                      <th className="py-2.5 pr-4">Status</th>
+                      <th className="py-2.5">Proposed Erasure Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70">
+                  <tbody className="divide-y divide-slate-100">
                     {lineage.layers.map((l, i) => (
-                      <tr key={i} className="hover:bg-slate-900/40">
-                        <td className="py-2.5 pr-3 font-mono text-[11px] text-cyan-300">{l.layer}</td>
-                        <td className="py-2.5 pr-3 font-medium text-white">{l.store}</td>
-                        <td className="py-2.5 pr-3 font-mono text-white">{l.recordCount}</td>
-                        <td className="py-2.5 pr-3 text-slate-400">{l.matchingMethod}</td>
-                        <td className="py-2.5 pr-3"><StatusBadge status={l.status} /></td>
-                        <td className="py-2.5 text-slate-300">{l.proposedAction}</td>
+                      <tr key={i} className="hover:bg-slate-50/80">
+                        <td className="py-3 pr-4 font-mono text-[11px] text-sky-700">{l.layer}</td>
+                        <td className="py-3 pr-4 font-semibold text-slate-900">{l.store}</td>
+                        <td className="py-3 pr-4 font-mono text-slate-800 tabular-nums">{l.recordCount}</td>
+                        <td className="py-3 pr-4 text-slate-500">{l.matchingMethod}</td>
+                        <td className="py-3 pr-4"><StatusBadge status={l.status} /></td>
+                        <td className="py-3 text-slate-600">{l.proposedAction}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             </GlassCard>
-          </>
+          </div>
         )
       )}
     </div>

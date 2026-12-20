@@ -53,7 +53,7 @@ export function CompanyAudit() {
           <button
             disabled={verifying}
             onClick={verifyNow}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
           >
             <ShieldCheck className="h-4 w-4" /> {verifying ? 'Verifying Hashes...' : 'Verify Full Chain'}
           </button>
@@ -62,24 +62,24 @@ export function CompanyAudit() {
       <ErrorBanner message={error} onRetry={load} />
 
       {verification && (
-        <GlassCard className={`mb-6 border ${verification.valid ? 'border-emerald-500/35' : 'border-rose-500/45'}`}>
+        <GlassCard className={`mb-6 ${verification.valid ? 'border-emerald-200 bg-emerald-50/35' : 'border-rose-200 bg-rose-50/35'}`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               {verification.valid ? (
-                <CheckCircle2 className="h-6 w-6 text-emerald-400" />
+                <CheckCircle2 className="h-6 w-6 text-emerald-600" />
               ) : (
-                <ShieldAlert className="h-6 w-6 text-rose-400" />
+                <ShieldAlert className="h-6 w-6 text-rose-600" />
               )}
               <div>
-                <h2 className="text-sm font-bold text-white">
+                <h2 className="font-display text-sm font-bold text-slate-900">
                   Chain Status: {verification.valid ? 'VERIFIED INTACT' : `BROKEN (${verification.status})`}
                 </h2>
-                <p className="text-xs text-slate-300">{verification.reason}</p>
+                <p className="text-xs text-slate-600">{verification.reason}</p>
               </div>
             </div>
-            <div className="text-right font-mono text-xs text-slate-400">
+            <div className="text-right font-mono text-xs text-slate-500 tabular-nums">
               <p>{verification.totalBlocks} blocks</p>
-              <p className="text-cyan-300">Head: {verification.chainHead?.slice(0, 16)}…</p>
+              <p className="text-sky-700">Head: {verification.chainHead?.slice(0, 16)}…</p>
             </div>
           </div>
         </GlassCard>
@@ -88,31 +88,31 @@ export function CompanyAudit() {
       <GlassCard>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+            <thead className="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="py-2 pr-3">#</th>
-                <th className="py-2 pr-3">Event Type</th>
-                <th className="py-2 pr-3">Actor</th>
-                <th className="py-2 pr-3">Subject</th>
-                <th className="py-2 pr-3">Prev Hash</th>
-                <th className="py-2">Current Hash</th>
+                <th className="py-2.5 pr-4">#</th>
+                <th className="py-2.5 pr-4">Event Type</th>
+                <th className="py-2.5 pr-4">Actor</th>
+                <th className="py-2.5 pr-4">Subject</th>
+                <th className="py-2.5 pr-4">Prev Hash</th>
+                <th className="py-2.5">Current Hash</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-slate-100">
               {events.map((ev) => (
-                <tr key={ev.eventId} className="hover:bg-slate-900/40">
-                  <td className="py-2.5 pr-3 font-mono text-cyan-300">{ev.index}</td>
-                  <td className="py-2.5 pr-3">
+                <tr key={ev.eventId} className="hover:bg-slate-50/80">
+                  <td className="py-3 pr-4 font-mono text-sky-700 tabular-nums">{ev.index}</td>
+                  <td className="py-3 pr-4">
                     <div className="flex items-center gap-1.5">
-                      <FileKey2 className="h-3.5 w-3.5 text-emerald-400" />
-                      <span className="font-mono text-white">{ev.eventType}</span>
+                      <FileKey2 className="h-3.5 w-3.5 text-emerald-600" />
+                      <span className="font-mono font-semibold text-slate-900">{ev.eventType}</span>
                     </div>
-                    <p className="text-[11px] text-slate-400">{ev.action}</p>
+                    <p className="mt-0.5 text-[11px] text-slate-500">{ev.action}</p>
                   </td>
-                  <td className="py-2.5 pr-3 font-mono text-slate-300">{ev.actorId}</td>
-                  <td className="py-2.5 pr-3 font-mono text-indigo-300">{ev.subjectRef}</td>
-                  <td className="py-2.5 pr-3 font-mono text-[10px] text-slate-500">{ev.previousHash?.slice(0, 14)}…</td>
-                  <td className="py-2.5 font-mono text-[10px] text-emerald-300">{ev.currentHash?.slice(0, 14)}…</td>
+                  <td className="py-3 pr-4 font-mono text-slate-600">{ev.actorId}</td>
+                  <td className="py-3 pr-4 font-mono text-indigo-700">{ev.subjectRef}</td>
+                  <td className="py-3 pr-4 font-mono text-[10.5px] text-slate-400">{ev.previousHash?.slice(0, 14)}…</td>
+                  <td className="py-3 font-mono text-[10.5px] text-emerald-700">{ev.currentHash?.slice(0, 14)}…</td>
                 </tr>
               ))}
             </tbody>

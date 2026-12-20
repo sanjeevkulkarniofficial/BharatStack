@@ -43,25 +43,28 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="cyber-grid flex min-h-screen flex-col items-center justify-center p-4 sm:p-6">
+    <div className="bento-dot-bg flex min-h-screen flex-col items-center justify-center p-5 sm:p-8">
       <div className="w-full max-w-2xl">
-        <Link to="/login" className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-cyan-300">
+        <Link to="/login" className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Sign In
         </Link>
-        <GlassCard className="border-cyan-500/20 p-6 sm:p-8 shadow-2xl">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl border border-cyan-400/30 bg-cyan-500/10 p-2.5">
-              <ShieldCheck className="h-5 w-5 text-cyan-300" />
-            </div>
+        <GlassCard className="rounded-3xl p-7 sm:p-9 shadow-bento-hover">
+          <div className="flex items-start gap-3.5">
+            <img
+              src="/bharatstack-logo.png"
+              alt="BharatStack logo"
+              className="h-12 w-12 rounded-2xl border border-slate-200/90 bg-white object-contain p-1 shadow-bento"
+            />
             <div>
-              <h1 className="text-xl font-bold text-white">Create Customer Account</h1>
-              <p className="text-xs text-slate-400">
-                No bundled &ldquo;I agree&rdquo; checkbox — all optional marketing, analytics &amp; provider sharing default to <span className="font-mono text-cyan-300">not_given</span>.
+              <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Create Customer Account</h1>
+              <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                No bundled &ldquo;I agree&rdquo; checkbox — all optional marketing, analytics &amp; provider sharing default to{' '}
+                <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-slate-700">not_given</span>.
               </p>
             </div>
           </div>
 
-          <div className="mt-5">
+          <div className="mt-6">
             <ErrorBanner message={error} />
           </div>
 
@@ -77,7 +80,7 @@ export function RegisterPage() {
               { id: 'confirmPassword', label: 'Confirm Password', type: 'password', placeholder: 'Repeat password' },
             ].map((f) => (
               <div key={f.id} className={f.full ? 'sm:col-span-2' : ''}>
-                <label htmlFor={`reg-${f.id}`} className="block text-xs font-medium uppercase tracking-wider text-slate-300">
+                <label htmlFor={`reg-${f.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-600">
                   {f.label}
                 </label>
                 <input
@@ -87,16 +90,16 @@ export function RegisterPage() {
                   value={form[f.id]}
                   onChange={set(f.id)}
                   placeholder={f.placeholder}
-                  className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-slate-400 focus:bg-white"
                 />
               </div>
             ))}
 
-            <div className="sm:col-span-2 mt-2">
+            <div className="mt-3 sm:col-span-2">
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 px-4 py-2.5 text-sm font-semibold text-white shadow-glowCyan transition hover:opacity-95 disabled:opacity-50"
+                className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-slate-800 disabled:opacity-50"
               >
                 {submitting ? 'Creating Account & Consent Records...' : 'Register Account'}
               </button>
