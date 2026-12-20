@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f8fafc;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* Plain white surface styling */
+.cyber-grid {
+  background-color: #ffffff;
+  background-image: none;
+}
+
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -14px rgba(15, 23, 42, 0.1);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.glass-panel-hover:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 12px 28px -12px rgba(14, 165, 233, 0.2);
+}
+
+/* Light-surface overrides for components authored with dark-theme utilities */
+[class*="bg-[#060B1A]"],
+[class*="bg-[#050A18]"],
+[class*="bg-[#0b1124]"],
+[class*="bg-obsidian-950"] {
+  background-color: #ffffff !important;
+}
+
+[class*="bg-slate-950"],
+[class*="bg-slate-900"],
+[class*="bg-slate-800"] {
+  background-color: #f8fafc !important;
+}
+
+/* Keep sticky headers & sidebars clean white */
+aside,
+header {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Light borders */
+[class*="border-slate-800"],
+[class*="border-slate-700"],
+[class*="border-slate-600"] {
+  border-color: #e2e8f0 !important;
+}
+[class*="divide-slate-800"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0 !important;
+}
+
+/* High-contrast readable text on plain white surfaces */
+.text-white {
+  color: #0f172a;
+}
+.text-slate-100,
+.text-slate-200 {
+  color: #1e293b;
+}
+.text-slate-300 {
+  color: #334155;
+}
+.text-slate-400 {
+  color: #475569;
+}
+
+/* Preserve crisp white text on solid colored action buttons & badges */
+button.bg-cyan-600,
+button.bg-indigo-600,
+button.bg-emerald-600,
+button.bg-rose-600,
+button.bg-amber-600,
+button.bg-gradient-to-r,
+a.bg-cyan-600,
+a.bg-indigo-600,
+a.bg-emerald-600,
+a.bg-rose-600,
+.bg-rose-500,
+.bg-emerald-600,
+.bg-cyan-600,
+.bg-indigo-600,
+.bg-rose-600 {
+  color: #ffffff !important;
+}
+button.bg-cyan-600 *,
+button.bg-indigo-600 *,
+button.bg-emerald-600 *,
+button.bg-rose-600 *,
+button.bg-amber-600 *,
+button.bg-gradient-to-r *,
+a.bg-cyan-600 *,
+a.bg-indigo-600 * {
+  color: #ffffff !important;
+}
+
+/* Ensure readable accent text on plain white */
+.text-cyan-100,
+.text-cyan-200,
+.text-cyan-300 {
+  color: #0e7490;
+}
+.text-indigo-200,
+.text-indigo-300 {
+  color: #4338ca;
+}
+.text-emerald-100,
+.text-emerald-200,
+.text-emerald-300 {
+  color: #047857;
+}
+.text-amber-200,
+.text-amber-300 {
+  color: #b45309;
+}
+.text-rose-100,
+.text-rose-200,
+.text-rose-300 {
+  color: #be123c;
+}
+.text-teal-300 {
+  color: #0f766e;
+}
+
+/* Hover rows & subtle interactive states */
+[class*="hover:bg-slate-900"]:hover,
+[class*="hover:bg-slate-800"]:hover {
+  background-color: #f1f5f9 !important;
+}
+
+/* Toast notifications stay crisp on white */
+[class*="bg-rose-950"] {
+  background-color: #fff1f2 !important;
+  color: #9f1239 !important;
+}
+[class*="bg-emerald-950"] {
+  background-color: #ecfdf5 !important;
+  color: #065f46 !important;
+}
+
+/* Inputs & selects crisp white */
+input,
+select,
+textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Animations */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.animate-flow-dash {
+  stroke-dasharray: 8 6;
+  animation: flowDash 1.4s linear infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fadeInUp 0.28s ease-out forwards;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .glass-panel {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+}

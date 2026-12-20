@@ -1,0 +1,28 @@
+# Database Design (One Atlas Cluster, Three Logical Databases)
+
+## 1. `bharatstack_main` (Primary Operational DB)
+- `users` (`userKey` unique, `email` unique, `role`, `providerId`, `accountStatus`, `isAnonymised`, `pseudonym`)
+- `orders` (`orderId` unique, `userKey`, `items`, `amount`, `status`, `providerToken`, `providerAckStatus`, `personalFieldsRedacted`)
+- `tickets` (`ticketId` unique, `userKey`, `subject`, `message`, `status`, `personalFieldsRedacted`)
+- `consents` (`{ userKey, purposeId }` unique, `state`: `given | withdrawn | not_given`, `version`)
+- `consentHistory` (immutable transitions per purpose)
+- `marketingList` (migrated from SQLite `marketing_list`)
+- `erasureRequests` (15-step workflow state, `storeResults`, `verificationResults`, `certificateId`, `certificateHash`)
+- `providerMappings` (**never exposed to providers**; links `userKey ↔ providerToken`)
+- `providers` (`prov_swiftship`, `prov_deccan_express`)
+- `systemSettings` (`retention_policies`, `breach_thresholds`, `simulated_clock_offset_ms`, `seed_migration_summary`)
+- `revokedSessions` (JWT `jti` & actor containment blocks)
+
+## 2. `bharatstack_logs` (Independent Logs, Audit Chain & Migrated Secondary Stores)
+- `auditEvents` (`index` unique, `previousHash`, `currentHash`, HMAC-SHA256 `signature`)
+- `auditAnchors` (`blockIndex` unique, `chainHead`)
+- `auditCounters` (atomic sequential chain head lock)
+- `accessLogs` (powers real R1–R5 breach detection)
+- `erasureHistory` (per-store proof records)
+- `breachIncidents` (`incidentId`, `severity`, `rulesTriggered`, `affectedUsers`, `exposedFields`, `regulatorDraft`)
+- `deliveryEvents`, `providerCommLogs`, `notifications`, `eventOutbox`, `retentionNotices`, `blockedActions`
+- Migrated `ps6_seed_app` secondary collections: `seedAppLogs` (1,289), `seedAccessLogs` (300), `seedAnalyticsEvents` (440), `seedExportRecords` (1,037), `seedCacheRecords` (81), `seedBackupRecords` (500)
+
+## 3. `bharatstack_provider` (Isolated Service Provider DB)
+- `providerRecords` (`requestId`, `providerId`, `providerToken`, `orderReference`, `minimumRequiredDeliveryData`, `deliveryStatus`, `expiresAt`)
+- `providerErasureAcknowledgements` (`acknowledgementId`, `providerToken`, `deletionStatus`, `recordsDeleted`, `deletedAt`)
